@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1111">
+  <meta name="description" content="Mosaic: a self-hosted multi-agent AI data analyst. Watch the product walkthrough and inspect its agent workflow, SQL safety controls, evidence verification, benchmark and test results.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Mosaic — Self-Hosted Multi-Agent AI Data Analyst | Rahul Kesarkar">
+  <meta property="og:description" content="A local-first AI analyst that turns natural-language business questions into read-only SQL and evidence-backed findings, with auditable workflow and deterministic verification.">
+  <meta property="og:url" content="https://rahulkesarkar.github.io/projects/mosaic.html">
+  <meta property="og:image" content="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/01-mosaic-workspace.png">
+  <meta property="og:image:alt" content="Mosaic AI Data Analyst application workspace">
+  <meta property="og:video" content="https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/releases/download/mosaic-demo-2026-11-30/mosaic-final-demo.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1920">
+  <meta property="og:video:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://rahulkesarkar.github.io/projects/mosaic.html">
+  <title>Mosaic — Self-Hosted Multi-Agent AI Data Analyst | Rahul Kesarkar</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="../index.html" aria-label="Rahul Kesarkar home">
+        <span class="brand-mark">RK</span><span class="brand-name">Rahul Kesarkar<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a href="../index.html#education">Education</a><a href="../index.html#skills">Skills</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle colour theme"><span class="theme-icon" aria-hidden="true">☼</span></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Main navigation" hidden>
+      <a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a href="../index.html#education">Education</a><a href="../index.html#skills">Skills</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="project-hero section-shell">
+      <div class="breadcrumb"><a href="../index.html">HOME</a><span>/</span><a href="../index.html#projects">PROJECTS</a><span>/</span><span>CASE STUDY 02</span></div>
+      <p class="eyebrow">FLAGSHIP PROJECT / APPLIED AI · DATA ANALYTICS</p>
+      <h1>Mosaic — <em>AI Data Analyst.</em></h1>
+      <p class="project-hero-lede">A local-first, self-hosted multi-agent analytics application that turns natural-language business questions into read-only SQL, executes against PostgreSQL, and returns evidence-backed findings with SQL provenance and an auditable workflow trace.</p>
+      <div class="case-actions">
+        <a class="button button-primary" href="https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst" target="_blank" rel="noopener noreferrer">Explore the GitHub repository <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://mosaic-analyst-demo.tail54a501.ts.net" target="_blank" rel="noopener noreferrer">Open authenticated live demo ↗</a>
+        <span class="case-status"><i></i> SELF-HOSTED · AUTHENTICATED DEMO</span>
+      </div>
+    </section>
+
+    <section class="case-section section-shell" id="demo">
+      <p class="eyebrow">PROJECT WALKTHROUGH / 09:46</p>
+      <h2>Watch the complete <em>product demonstration.</em></h2>
+      <p>The walkthrough leads this case study so you can see the working application before exploring its architecture, controls and measured evidence.</p>
+      <div class="case-video" id="demo-video">
+        <video class="case-video-player" style="aspect-ratio:16 / 9" controls preload="metadata" playsinline poster="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/01-mosaic-workspace.png">
+          <source src="https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/releases/download/mosaic-demo-2026-11-30/mosaic-final-demo.mp4" type="video/mp4">
+          Your browser does not support embedded video. <a href="https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/releases/download/mosaic-demo-2026-11-30/mosaic-final-demo.mp4" target="_blank" rel="noopener noreferrer">Open or download the MP4 demo</a>.
+        </video>
+        <div class="case-video-meta">
+          <span>FULL PRODUCT WALKTHROUGH · 09:46 · 1920 × 1080 · H.264 / AAC</span>
+          <a href="https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/releases/download/mosaic-demo-2026-11-30/mosaic-final-demo.mp4" target="_blank" rel="noopener noreferrer">Open or download the MP4 ↗</a>
+        </div>
+      </div>
+      <p class="case-video-note">The application is self-hosted on an Apple Silicon Mac and protected by HTTP Basic authentication over HTTPS. Credentials are not published in the repository. Demo availability depends on the host Mac, its logged-in session, network connection and local model/database services.</p>
+    </section>
+
+    <section class="case-section section-shell" id="overview">
+      <p class="eyebrow">01 / PROJECT OVERVIEW</p>
+      <h2>From repeated SQL work to <em>evidence-backed answers.</em></h2>
+      <div class="case-callout"><strong>Why I built it:</strong> My Business Analyst experience exposed the repetitive work between a business question and a defensible answer: understanding the metric, finding the right tables, writing SQL, checking scope, reconciling figures and communicating the result. Mosaic explores how specialist AI agents can reduce that friction while keeping SQL execution and evidence independently controlled.</div>
+      <div class="case-summary-grid">
+        <div><p class="micro-label">THE PROBLEM</p><p>Business analysis requires more than generating a plausible query. Schema discovery, safe execution, interpretation, provenance and verification all matter if the result is to be reviewed and trusted.</p></div>
+        <div><p class="micro-label">MY ROLE</p><p>End-to-end project engineering across agent orchestration, SQL policy and execution, PostgreSQL setup, MCP tools, FastAPI service, React interface, automated tests, benchmark and documentation.</p></div>
+        <div><p class="micro-label">THE APPROACH</p><p>LangGraph coordinates specialist roles; local Qwen inference proposes and interprets; MCP mediates controlled tool access; PostgreSQL enforces least privilege; deterministic checks and an independent verifier gate the final response.</p></div>
+        <div><p class="micro-label">DELIVERABLES</p><p>Self-hosted application, React interface, FastAPI API, PostgreSQL/pgvector data layer, complete source repository, engineering documentation, benchmark report, 11 screenshots and a recorded product walkthrough.</p></div>
+      </div>
+    </section>
+
+    <section class="case-metrics section-shell" aria-label="Verified project metrics">
+      <div class="case-metric"><strong>9 / 9</strong><span>defined Text-to-SQL benchmark cases passed end to end</span></div>
+      <div class="case-metric"><strong>265</strong><span>backend regression tests passed</span></div>
+      <div class="case-metric"><strong>6</strong><span>frontend tests passed</span></div>
+      <div class="case-metric"><strong>23</strong><span>monthly groups reconciled to 2,618 orders</span></div>
+    </section>
+
+    <section class="case-section section-shell" id="architecture">
+      <p class="eyebrow">02 / SYSTEM ARCHITECTURE</p>
+      <h2>Specialist agents, bounded tools, <em>independent controls.</em></h2>
+      <p>LangGraph coordinates six LLM-driven roles. Each role has a bounded responsibility, while the final response is assembled by a deterministic Finalizer from verified workflow state.</p>
+      <div class="case-summary-grid">
+        <div><p class="micro-label">SUPERVISOR &amp; PLANNER</p><p>Route the request and convert it into a structured analytical plan.</p></div>
+        <div><p class="micro-label">SCHEMA RESEARCHER</p><p>Retrieve database schema and business definitions through controlled MCP tools.</p></div>
+        <div><p class="micro-label">SQL SPECIALIST</p><p>Generate analytical SQL that is parsed and checked independently before execution.</p></div>
+        <div><p class="micro-label">BUSINESS ANALYST</p><p>Interpret returned database evidence and formulate a bounded explanation.</p></div>
+        <div><p class="micro-label">VERIFICATION AGENT</p><p>Independently review claims, evidence, result structure and SQL provenance.</p></div>
+        <div><p class="micro-label">DETERMINISTIC FINALIZER</p><p>Construct the answer only from approved workflow state; it is not a seventh LLM role.</p></div>
+      </div>
+      <div class="architecture">
+        <div class="arch-node primary"><b>Natural-language business question</b><span>User request and analytical intent</span></div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-node"><b>LangGraph specialist workflow</b><span>Supervisor · Planner · Schema Researcher · SQL Specialist · Business Analyst · Verification Agent</span></div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-row">
+          <div class="arch-node"><b>MCP tools</b><span>Business knowledge · read-only SQL · sales analysis</span></div>
+          <div class="arch-node"><b>PostgreSQL</b><span>Least-privilege reader · pgvector knowledge store</span></div>
+        </div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-node primary"><b>Evidence verification and deterministic Finalizer</b><span>SQL provenance · result contracts · claim/evidence checks</span></div>
+        <div class="arch-arrow">↓</div>
+        <div class="arch-node"><b>FastAPI and React analyst workspace</b><span>Answer · result rows · SQL · workflow trace</span></div>
+      </div>
+    </section>
+
+    <section class="case-section section-shell" id="controls">
+      <p class="eyebrow">03 / DATA &amp; SAFETY CONTROLS</p>
+      <h2>Model flexibility does not replace <em>enforcement.</em></h2>
+      <ul>
+        <li>SQLGlot parses and validates submitted SQL before database execution.</li>
+        <li>Queries execute through a dedicated, least-privilege PostgreSQL analytics reader rather than the bootstrap administrator.</li>
+        <li>Read-only database permissions, transaction settings, statement timeout and a 500-row result cap constrain execution.</li>
+        <li>Submitted SQL and executed SQL are preserved separately so automatically applied limits and query provenance remain inspectable.</li>
+        <li>Missing or contradictory execution evidence causes verification to fail closed.</li>
+        <li>The explicit all-status monthly order-count request has a narrow deterministic contract that rejects unwanted status/date predicates and extra grouping, checks monthly keys and counts, reconciles the total and derives extrema from validated rows.</li>
+      </ul>
+      <div class="case-callout"><strong>Important scope boundary:</strong> The deterministic monthly contract is specific to the recognized all-status monthly-order-count request. It is not a claim that every natural-language query has a bespoke deterministic contract.</div>
+    </section>
+
+    <section class="case-section section-shell" id="results">
+      <p class="eyebrow">04 / MEASURED RESULTS</p>
+      <h2>Measured on a defined synthetic workload.</h2>
+      <p>The benchmark uses nine defined questions and a synthetic e-commerce fixture. These results describe that benchmark and the recorded local Mac runtime, not performance on arbitrary schemas or production workloads.</p>
+      <div class="case-summary-grid">
+        <div><p class="micro-label">NINE-CASE BENCHMARK</p><p>9/9 end-to-end cases passed. SQL generation, tool invocation, execution, result accuracy, value-level accuracy, table scope and workflow completion each passed 9/9.</p></div>
+        <div><p class="micro-label">WORKFLOW COST</p><p>99 model calls and 18 MCP calls across the benchmark; mean workflow duration 77.877 seconds per case; mean model inference 7.045 seconds per call; mean database execution 39.998 ms per case.</p></div>
+        <div><p class="micro-label">MONTHLY ACCEPTANCE</p><p>23 monthly groups from January 2025 through November 2026 reconciled to 2,618 orders. June 2026 was the peak month (220); March and April 2025 tied for the minimum (71).</p></div>
+        <div><p class="micro-label">QUALITY GATES</p><p>265 backend tests and 6 frontend tests passed; Ruff, ESLint, TypeScript compilation and production frontend build passed in the recorded release validation.</p></div>
+      </div>
+      <p>Benchmark report: <a href="https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/blob/main/artifacts/evaluation-reports/text-to-sql-qwen-final-completed-count-contract-20261129.json" target="_blank" rel="noopener noreferrer">open the versioned JSON evidence ↗</a>.</p>
+      <p class="case-video-note">The benchmark is a defined evaluation set on a synthetic dataset. It is not evidence of universal Text-to-SQL accuracy or a guarantee for arbitrary business questions.</p>
+    </section>
+
+    <section class="case-section section-shell" id="screenshots">
+      <p class="eyebrow">05 / PRODUCT &amp; ENGINEERING EVIDENCE</p>
+      <h2>Inspect the real application and <em>validation captures.</em></h2>
+      <p>These 11 PNGs are published in the Mosaic project repository. Open any capture for its full-resolution version.</p>
+      <div class="case-gallery">
+        <figure class="case-gallery-item">
+          <a href="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/01-mosaic-workspace.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Main workspace">
+            <img src="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/01-mosaic-workspace.png" alt="Mosaic main application workspace after authentication" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>01 / Main workspace</strong><span>The authenticated analyst workspace and natural-language question area.</span></figcaption>
+        </figure>
+        <figure class="case-gallery-item">
+          <a href="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/02-completed-analysis.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Completed analysis">
+            <img src="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/02-completed-analysis.png" alt="Completed all-status monthly order analysis" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>02 / Completed analysis</strong><span>The completed monthly order-count analysis and evidence-backed response.</span></figcaption>
+        </figure>
+        <figure class="case-gallery-item">
+          <a href="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/03-query-results.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Query results">
+            <img src="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/03-query-results.png" alt="Monthly query results displayed by Mosaic" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>03 / Query results</strong><span>The monthly result rows returned by the database.</span></figcaption>
+        </figure>
+        <figure class="case-gallery-item">
+          <a href="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/04-generated-sql.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Generated SQL">
+            <img src="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/04-generated-sql.png" alt="Generated SQL and query provenance" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>04 / Generated SQL</strong><span>The submitted and executed SQL shown with provenance.</span></figcaption>
+        </figure>
+        <figure class="case-gallery-item">
+          <a href="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/05-agent-trace.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Agent workflow">
+            <img src="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/05-agent-trace.png" alt="Multi-agent workflow trace" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>05 / Agent workflow</strong><span>The trace through specialist agents and the deterministic finalizer.</span></figcaption>
+        </figure>
+        <figure class="case-gallery-item">
+          <a href="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/06-verification-evidence.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Verification evidence">
+            <img src="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/06-verification-evidence.png" alt="Mosaic verification evidence" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>06 / Verification evidence</strong><span>The evidence and verification details used to approve the response.</span></figcaption>
+        </figure>
+        <figure class="case-gallery-item">
+          <a href="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/07-text-to-sql-01.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Text-to-SQL benchmark">
+            <img src="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/07-text-to-sql-01.png" alt="Text-to-SQL benchmark report part one" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>07 / Text-to-SQL benchmark</strong><span>The first view of the nine-case benchmark evidence.</span></figcaption>
+        </figure>
+        <figure class="case-gallery-item">
+          <a href="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/08-text-to-sql-02.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Benchmark continuation">
+            <img src="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/08-text-to-sql-02.png" alt="Text-to-SQL benchmark report part two" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>08 / Benchmark continuation</strong><span>The continuation of the benchmark evidence.</span></figcaption>
+        </figure>
+        <figure class="case-gallery-item">
+          <a href="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/09-backend-frontend-validation.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Backend and frontend validation">
+            <img src="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/09-backend-frontend-validation.png" alt="Backend and frontend validation output" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>09 / Backend and frontend validation</strong><span>Recorded backend and frontend validation checks.</span></figcaption>
+        </figure>
+        <figure class="case-gallery-item">
+          <a href="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/10-automated-test-results.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Automated tests">
+            <img src="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/10-automated-test-results.png" alt="Automated backend and frontend test results" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>10 / Automated tests</strong><span>Recorded backend and frontend automated test output.</span></figcaption>
+        </figure>
+        <figure class="case-gallery-item">
+          <a href="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/11-authentication-security.png" target="_blank" rel="noopener noreferrer" aria-label="Open full-size screenshot: Authentication checks">
+            <img src="https://raw.githubusercontent.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/main/artifacts/demo/screenshots/11-authentication-security.png" alt="HTTP 200 health and HTTP 401 unauthenticated access checks" loading="lazy" decoding="async">
+          </a>
+          <figcaption><strong>11 / Authentication checks</strong><span>The authenticated deployment health check and unauthenticated-access rejection.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section section-shell" id="technology">
+      <p class="eyebrow">06 / TECHNOLOGY</p>
+      <h2>Local-first tools across the <em>full application stack.</em></h2>
+      <div class="case-summary-grid">
+        <div><p class="micro-label">AGENTS &amp; INFERENCE</p><p>Python 3.12, LangGraph, Ollama with Qwen3.5 2B Q4_K_M, MCP over stdio.</p></div>
+        <div><p class="micro-label">DATA &amp; SQL</p><p>PostgreSQL 18, pgvector, SQLAlchemy, Psycopg and SQLGlot.</p></div>
+        <div><p class="micro-label">API &amp; INTERFACE</p><p>FastAPI, React 19, TypeScript and Vite 8.</p></div>
+        <div><p class="micro-label">ENGINEERING</p><p>uv, pytest, Ruff, Vitest, ESLint and TypeScript build checks.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section section-shell" id="limitations">
+      <p class="eyebrow">07 / LIMITATIONS &amp; OPERATIONS</p>
+      <h2>What is validated — and <em>what is not.</em></h2>
+      <ul>
+        <li>The public demonstration is self-hosted, not a replicated cloud service; the host Mac must remain powered, awake, logged in and connected.</li>
+        <li>Full macOS reboot and power-loss recovery have not been demonstrated; no uptime guarantee is made.</li>
+        <li>The application permits one analysis at a time, and local model inference dominates database execution latency.</li>
+        <li>The nine-case benchmark covers a defined synthetic dataset and question set; it does not establish accuracy on arbitrary schemas, business domains or adversarial workloads.</li>
+        <li>A clean database still requires separate provisioning of the dedicated knowledge-ingestion role and knowledge tables before the pgvector knowledge index can be rebuilt. This limitation is documented in the repository.</li>
+        <li>The dataset is synthetic e-commerce data generated with seed 20261125; no real customer or company data is represented.</li>
+        <li>The authenticated public demo does not publish credentials. Access must be provisioned separately.</li>
+      </ul>
+    </section>
+
+    <section class="case-section section-shell" id="repository">
+      <p class="eyebrow">08 / SOURCE &amp; DOCUMENTATION</p>
+      <h2>Inspect the implementation <em>top to bottom.</em></h2>
+      <p>The project repository includes application code, frontend, database schema and synthetic fixtures, MCP tools, tests, benchmark reports, setup and deployment scripts, architecture, engineering notes, recruiter walkthrough and demo runbook.</p>
+      <div class="case-actions">
+        <a class="button button-primary" href="https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst" target="_blank" rel="noopener noreferrer">Open complete GitHub repository <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/releases/tag/mosaic-demo-2026-11-30" target="_blank" rel="noopener noreferrer">Open video release ↗</a>
+        <a class="text-link" href="https://mosaic-analyst-demo.tail54a501.ts.net" target="_blank" rel="noopener noreferrer">Open authenticated live demo ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <a class="brand footer-brand" href="../index.html"><span class="brand-mark">RK</span><span class="brand-name">Rahul Kesarkar<span class="brand-dot">.</span></span></a>
+    <p>© <span id="year">2026</span> Rahul Kesarkar</p>
+    <a class="back-top" href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>

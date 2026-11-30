@@ -14,6 +14,7 @@ assets/
   favicon.svg
 projects/
   ai-job-matching-agent.html
+  mosaic.html
 ```
 
 ## Local preview
@@ -32,7 +33,7 @@ This is a GitHub Pages user site. Configure the repository's Pages publishing so
 
 ## Project pages
 
-The portfolio currently features a technical case study for the [AI Job-Matching Agent](https://github.com/rahulkesarkar/ai-job-matching-agent). Its public interactive demo is not yet deployed; the case study states this clearly. New projects can be added under `projects/` and linked from the homepage.
+The portfolio includes technical case studies for the [AI Job-Matching Agent](https://github.com/rahulkesarkar/ai-job-matching-agent) and [Mosaic — Self-Hosted Multi-Agent AI Data Analyst](https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst). Each project has a dedicated page linked from the homepage, with its own demonstration media, evidence and implementation details. New projects can be added under `projects/` and linked from the homepage.
 
 ## Maintenance
 
