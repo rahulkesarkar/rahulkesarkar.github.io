@@ -40,4 +40,4 @@ The portfolio includes technical case studies for the [AI Job-Matching Agent](ht
 - Keep the site content, styling and scripts in this repository.
 - Keep project source code and engineering documentation in their respective project repositories.
 - Test both the homepage and every project page after changing relative links.
-- Do not add a resume download until the initial portfolio and live project-demo goals are completed, as planned.
+- Keep the resume download file and homepage link in sync whenever the resume is updated.
