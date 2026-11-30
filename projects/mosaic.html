@@ -11,6 +11,10 @@
   <meta property="og:url" content="https://rahulkesarkar.github.io/projects/mosaic.html">
   <meta property="og:image" content="https://rahulkesarkar.github.io/assets/images/mosaic/01-mosaic-workspace.png">
   <meta property="og:image:alt" content="Mosaic AI Data Analyst application workspace">
+  <meta property="og:video" content="https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/releases/download/mosaic-demo-2026-11-30/mosaic-final-demo.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1920">
+  <meta property="og:video:height" content="1080">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://rahulkesarkar.github.io/projects/mosaic.html">
   <title>Mosaic — Self-Hosted Multi-Agent AI Data Analyst | Rahul Kesarkar</title>
@@ -59,7 +63,7 @@
       <h2>Watch the complete <em>product demonstration.</em></h2>
       <p>The recording leads this case study so you can see the working application before diving into its architecture and evidence.</p>
       <div class="case-video" id="demo-video">
-        <video class="case-video-player" controls preload="metadata" playsinline poster="../assets/images/mosaic/01-mosaic-workspace.png">
+        <video class="case-video-player" style="aspect-ratio:16 / 9" controls preload="metadata" playsinline poster="../assets/images/mosaic/01-mosaic-workspace.png">
           <source src="https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/releases/download/mosaic-demo-2026-11-30/mosaic-final-demo.mp4" type="video/mp4">
           Your browser does not support embedded video. <a href="https://github.com/rahulkesarkar/mosaic-self-hosted-multi-agent-ai-data-analyst/releases/download/mosaic-demo-2026-11-30/mosaic-final-demo.mp4" target="_blank" rel="noopener noreferrer">Open or download the MP4 demo</a>.
         </video>
@@ -95,7 +99,7 @@
       <h2>Specialist agents, bounded tools, <em>independent controls.</em></h2>
       <p>LangGraph manages the workflow. Six LLM-driven roles contribute planning, schema research, SQL generation, business interpretation and independent review. A deterministic Finalizer assembles the response from verified workflow state; it is not a seventh LLM agent.</p>
       <div class="case-summary-grid">
-        <div><p class="micro-label">SUPERVISOR & PLANNER</p><p>Route the request and produce a structured analytical plan.</p></div>
+        <div><p class="micro-label">SUPERVISOR &amp; PLANNER</p><p>Route the request and produce a structured analytical plan.</p></div>
         <div><p class="micro-label">SCHEMA RESEARCHER</p><p>Retrieve database schema and business context through MCP tools.</p></div>
         <div><p class="micro-label">SQL SPECIALIST</p><p>Generate SQL that is parsed and checked independently before execution.</p></div>
         <div><p class="micro-label">BUSINESS ANALYST</p><p>Interpret returned database evidence and formulate findings.</p></div>
@@ -105,7 +109,7 @@
     </section>
 
     <section class="case-section section-shell" id="controls">
-      <p class="eyebrow">03 / DATA & SAFETY CONTROLS</p>
+      <p class="eyebrow">03 / DATA &amp; SAFETY CONTROLS</p>
       <h2>Model flexibility does not replace <em>enforcement.</em></h2>
       <ul>
         <li>SQLGlot parses and validates the submitted query before database execution.</li>
@@ -132,7 +136,7 @@
     </section>
 
     <section class="case-section section-shell" id="screenshots">
-      <p class="eyebrow">05 / PRODUCT & ENGINEERING EVIDENCE</p>
+      <p class="eyebrow">05 / PRODUCT &amp; ENGINEERING EVIDENCE</p>
       <h2>Inspect the real application and <em>validation captures.</em></h2>
       <p>These 11 PNGs are published in both the project repository and this portfolio repository. Open any capture for its full-resolution version.</p>
       <div class="case-gallery">
@@ -154,15 +158,15 @@
       <p class="eyebrow">06 / TECHNOLOGY</p>
       <h2>Local-first tools across the <em>full application stack.</em></h2>
       <div class="case-summary-grid">
-        <div><p class="micro-label">AGENTS & INFERENCE</p><p>Python 3.12, LangGraph, Ollama with Qwen3.5 2B Q4_K_M, MCP over stdio.</p></div>
-        <div><p class="micro-label">DATA & SQL</p><p>PostgreSQL 18, pgvector, SQLAlchemy, Psycopg, SQLGlot.</p></div>
-        <div><p class="micro-label">API & INTERFACE</p><p>FastAPI, React 19, TypeScript and Vite 8.</p></div>
+        <div><p class="micro-label">AGENTS &amp; INFERENCE</p><p>Python 3.12, LangGraph, Ollama with Qwen3.5 2B Q4_K_M, MCP over stdio.</p></div>
+        <div><p class="micro-label">DATA &amp; SQL</p><p>PostgreSQL 18, pgvector, SQLAlchemy, Psycopg, SQLGlot.</p></div>
+        <div><p class="micro-label">API &amp; INTERFACE</p><p>FastAPI, React 19, TypeScript and Vite 8.</p></div>
         <div><p class="micro-label">ENGINEERING</p><p>uv, pytest, Ruff, Vitest, ESLint and TypeScript build checks.</p></div>
       </div>
     </section>
 
     <section class="case-section section-shell" id="limitations">
-      <p class="eyebrow">07 / LIMITATIONS & OPERATIONS</p>
+      <p class="eyebrow">07 / LIMITATIONS &amp; OPERATIONS</p>
       <h2>What is validated — and <em>what is not.</em></h2>
       <ul>
         <li>The public demonstration is self-hosted, not a replicated cloud service; the host Mac must remain powered, awake, logged in and connected.</li>
@@ -176,7 +180,7 @@
     </section>
 
     <section class="case-section section-shell" id="repository">
-      <p class="eyebrow">08 / SOURCE & DOCUMENTATION</p>
+      <p class="eyebrow">08 / SOURCE &amp; DOCUMENTATION</p>
       <h2>Inspect the implementation <em>top to bottom.</em></h2>
       <p>The project repository includes application code, frontend, database schema and synthetic fixtures, MCP tools, tests, benchmark report, setup and deployment scripts, architecture, engineering notes, recruiter walkthrough and demo runbook.</p>
       <div class="case-actions">
