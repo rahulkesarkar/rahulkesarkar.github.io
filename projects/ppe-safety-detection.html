@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a1111">
-  <meta name="description" content="M70 PPE safety detection: four-class YOLO11n inference served by a local Flask application, with strict upload validation, checkpoint integrity checks, automated tests and documented evaluation limitations.">
+  <meta name="description" content="Historical CUDA-trained YOLO11n PPE detector and M70 local CPU Flask inference prototype, with source verification, dataset qualification limits and model-evaluation disclosures.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Fine-Tuned PPE Detection & Safety Monitoring | Rahul Kesarkar">
-  <meta property="og:description" content="Inspect the M70 local Flask inference prototype, application flow, test results and model limitations.">
+  <meta property="og:description" content="Inspect historical Tesla T4 training evidence, the M70 local inference application, and the December 2026 dataset qualification decision.">
   <meta property="og:url" content="https://rahulkesarkar.github.io/projects/ppe-safety-detection.html">
   <meta property="og:image" content="https://raw.githubusercontent.com/rahulkesarkar/ppe-safety-detection/main/docs/screenshots/01-interface-controls.jpg">
   <meta property="og:image:alt" content="M70 PPE detection interface controls and four-class legend">
@@ -46,7 +46,7 @@
       <div class="breadcrumb"><a href="../index.html">HOME</a><span>/</span><a href="../index.html#projects">PROJECTS</a><span>/</span><span>CASE STUDY 03</span></div>
       <p class="eyebrow">FLAGSHIP PROJECT / APPLIED AI · COMPUTER VISION</p>
       <h1>Fine-Tuned Real-Time PPE Detection and Safety Compliance Monitoring with CUDA-Accelerated Training, TensorRT Optimization, and End-to-End MLOps Deployment.</h1>
-      <p class="project-hero-lede">A four-class YOLO11n model packaged behind a local Flask application. The M70 public source release focuses on validated image uploads, checkpoint integrity, local CPU inference, annotated previews and structured detection results.</p>
+      <p class="project-hero-lede">Historical M70 records document four-class YOLO11n fine-tuning on an NVIDIA Tesla T4. The public source release packages the local Flask still-image inference application, which defaults to CPU. TensorRT optimization, live-camera processing and production MLOps deployment are not implemented or verified in this release.</p>
       <div class="case-actions">
         <a class="button button-primary" href="https://github.com/rahulkesarkar/ppe-safety-detection" target="_blank" rel="noopener noreferrer">Explore the GitHub repository <span aria-hidden="true">↗</span></a>
         <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/README.md" target="_blank" rel="noopener noreferrer">Read setup &amp; documentation ↗</a>
@@ -121,28 +121,57 @@
       <div class="case-callout">The internal 998-image development split has unresolved source/worksite grouping for 995 images. Its 199-image validation portion is provisional development validation, not an independent test set. The 12-image supplementary evaluation is too small to establish generalization across worksites, lighting, occlusion or camera conditions.</div>
     </section>
 
+    <section class="case-section section-shell" id="training-qualification">
+      <p class="eyebrow">06 / HISTORICAL TRAINING &amp; DATA QUALIFICATION</p>
+      <h2>CUDA training history, <em>independent test not qualified.</em></h2>
+      <p>The historical M70 record documents YOLO11n fine-tuning on an NVIDIA Tesla T4 (GPU 0), CUDA 13.2, PyTorch 2.15.0+cu132 and Ultralytics 8.4.224. The recorded history contains 100 configured epochs and 100 result rows; the selected checkpoint's best epoch is one-based epoch 98.</p>
+      <p>Historical development validation used 199 images and 941 instances. These results were used during model selection and are not independent test performance.</p>
+      <div class="case-metrics">
+        <div class="case-metric"><strong>0.915</strong><span>Validation precision</span></div>
+        <div class="case-metric"><strong>0.723</strong><span>Validation recall</span></div>
+        <div class="case-metric"><strong>0.799</strong><span>Validation mAP @ 0.50</span></div>
+        <div class="case-metric"><strong>0.584</strong><span>Validation mAP @ 0.50:0.95</span></div>
+      </div>
+      <p><small>These are historical development-validation metrics from the 199-image partition, not an independent worksite benchmark.</small></p>
+      <div class="case-callout"><strong>R18 qualification decision — 20 December 2026: NOT GRANTED.</strong> A 410-pair nearest-candidate screen across 82 external images and a limited crop-based retrieval extension were completed. The exhaustive original-image scan was not run because the original internal/external images and runtime manifest were absent from the qualification package. Test-set independence and full source-level reuse rights are not established.</div>
+      <ul>
+        <li>The 410 pairs were five nearest pHash candidates per external image, not the exhaustive 82 × 998 image comparison.</li>
+        <li>The crop-based extension compared 27,552 external-to-internal recovered crops and 18,224 recovered train-to-validation crops. Zero exact duplicate groups were found among those crops; this does not prove that the original image populations are independent.</li>
+        <li>Only 35 of the 82 external images were categorized as construction/worksite scenes. The review also identified potential same-video sequence groups.</li>
+        <li>Source/worksite grouping remains unresolved for 995 of the historical 998 internal images. Upstream image/video attribution is incomplete; redistribution and commercial-use clearance are not granted.</li>
+      </ul>
+      <div class="case-actions">
+        <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/docs/HISTORICAL-TRAINING-RECORD.md" target="_blank" rel="noopener noreferrer">Read historical CUDA training record ↗</a>
+        <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/docs/QUALIFICATION-STATUS-2026-12-20.md" target="_blank" rel="noopener noreferrer">Read the R18 qualification decision ↗</a>
+      </div>
+    </section>
+
     <section class="case-section section-shell" id="limitations">
-      <p class="eyebrow">06 / LIMITATIONS &amp; RESPONSIBLE USE</p>
+      <p class="eyebrow">07 / LIMITATIONS &amp; RESPONSIBLE USE</p>
       <h2>What the prototype <em>does not claim.</em></h2>
       <ul>
         <li>The confidence setting is a prediction filter, not a calibrated PPE compliance threshold.</li>
         <li>Zero detections for a negative class in one image do not establish that any worker or site is compliant.</li>
         <li>No independent worksite field benchmark, safety certification or production-readiness assessment is established.</li>
-        <li>The application processes uploaded still images, not continuous live or RTSP video.</li>
-        <li>Production authentication, TLS, multi-user access, centralized monitoring and MLOps orchestration are not included.</li>
+        <li>TensorRT export/engine inference, engine accuracy parity and performance optimization are not implemented or verified.</li>
+        <li>The current application processes uploaded still images, not continuous live or RTSP video.</li>
+        <li>Production authentication, TLS, multi-user access, centralized monitoring, model registry and MLOps orchestration are not included. GitHub Actions currently runs source tests and static validation only.</li>
+        <li>The R18 external test candidate was not granted independent test-set status; the original-image full scan was not run.</li>
         <li>Some upstream dataset source attribution and reuse permissions remain unresolved. Training images, labels and dataset archives are not redistributed in this repository.</li>
       </ul>
       <p>This is an engineering demonstration and human-review aid only. It must not be used as the sole basis for safety, access, disciplinary or employment decisions.</p>
     </section>
 
     <section class="case-section section-shell" id="repository">
-      <p class="eyebrow">07 / SOURCE &amp; DOCUMENTATION</p>
+      <p class="eyebrow">08 / SOURCE &amp; DOCUMENTATION</p>
       <h2>Inspect the <em>published implementation.</em></h2>
-      <p>The repository contains the Flask application, browser assets, local setup and launch scripts, checkpoint acquisition and checksum-verification scripts, automated tests, source validation, architecture notes, model card, provenance disclosure, evaluation summary, third-party notices and one UI screenshot. The frozen checkpoint binary and training data are intentionally not committed. Checkpoint acquisition remains separate and subject to the source and redistribution terms of that artifact.</p>
+      <p>The repository contains the Flask still-image inference application, browser assets, local setup and launch scripts, checkpoint acquisition and checksum-verification scripts, automated tests, source validation, historical CUDA training record, model card, R18 qualification decision, provenance disclosure, evaluation summary, third-party notices and one UI screenshot. The frozen checkpoint binary, training data and four-image local redacted evidence archive are not included. Checkpoint acquisition remains separate and subject to the source and redistribution terms of that artifact.</p>
       <div class="case-actions">
         <a class="button button-primary" href="https://github.com/rahulkesarkar/ppe-safety-detection" target="_blank" rel="noopener noreferrer">Open complete source repository <span aria-hidden="true">↗</span></a>
         <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture ↗</a>
         <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/docs/MODEL-CARD.md" target="_blank" rel="noopener noreferrer">Model card ↗</a>
+        <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/docs/HISTORICAL-TRAINING-RECORD.md" target="_blank" rel="noopener noreferrer">Historical training ↗</a>
+        <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/docs/QUALIFICATION-STATUS-2026-12-20.md" target="_blank" rel="noopener noreferrer">Test qualification ↗</a>
         <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/docs/DATASET-PROVENANCE.md" target="_blank" rel="noopener noreferrer">Dataset provenance ↗</a>
         <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener noreferrer">Third-party notices ↗</a>
       </div>
