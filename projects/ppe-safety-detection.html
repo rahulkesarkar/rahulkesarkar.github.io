@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1111">
+  <meta name="description" content="M70 PPE safety detection: four-class YOLO11n inference served by a local Flask application, with strict upload validation, checkpoint integrity checks, automated tests and documented evaluation limitations.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fine-Tuned PPE Detection & Safety Monitoring | Rahul Kesarkar">
+  <meta property="og:description" content="Inspect the M70 local Flask inference prototype, application flow, test results and model limitations.">
+  <meta property="og:url" content="https://rahulkesarkar.github.io/projects/ppe-safety-detection.html">
+  <meta property="og:image" content="https://raw.githubusercontent.com/rahulkesarkar/ppe-safety-detection/main/docs/screenshots/01-interface-controls.jpg">
+  <meta property="og:image:alt" content="M70 PPE detection interface controls and four-class legend">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://rahulkesarkar.github.io/projects/ppe-safety-detection.html">
+  <title>Fine-Tuned PPE Detection &amp; Safety Monitoring | Rahul Kesarkar</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="../index.html" aria-label="Rahul Kesarkar home">
+        <span class="brand-mark">RK</span><span class="brand-name">Rahul Kesarkar<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a href="../index.html#education">Education</a><a href="../index.html#skills">Skills</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle colour theme"><span class="theme-icon" aria-hidden="true">☼</span></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Main navigation" hidden>
+      <a href="../index.html#about">About</a><a href="../index.html#experience">Experience</a><a href="../index.html#education">Education</a><a href="../index.html#skills">Skills</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="project-hero section-shell">
+      <div class="breadcrumb"><a href="../index.html">HOME</a><span>/</span><a href="../index.html#projects">PROJECTS</a><span>/</span><span>CASE STUDY 03</span></div>
+      <p class="eyebrow">FLAGSHIP PROJECT / APPLIED AI · COMPUTER VISION</p>
+      <h1>Fine-Tuned Real-Time PPE Detection <em>&amp; Safety Compliance Monitoring.</em></h1>
+      <p class="project-hero-lede">A four-class YOLO11n model packaged behind a local Flask application. The M70 public source release focuses on validated image uploads, checkpoint integrity, local CPU inference, annotated previews and structured detection results.</p>
+      <div class="case-actions">
+        <a class="button button-primary" href="https://github.com/rahulkesarkar/ppe-safety-detection" target="_blank" rel="noopener noreferrer">Explore the GitHub repository <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/README.md" target="_blank" rel="noopener noreferrer">Read setup &amp; documentation ↗</a>
+        <span class="case-status"><i></i> M70 · LOCAL CPU INFERENCE PROTOTYPE</span>
+      </div>
+    </section> 
+
+    <section class="case-section section-shell" id="overview">
+      <p class="eyebrow">01 / PROJECT OVERVIEW</p>
+      <h2>Turning a trained detector into an <em>inspectable application.</em></h2>
+      <p>The application lets a user upload a construction image, set a confidence display filter, run YOLO11n inference and inspect class counts, bounding boxes, confidence values and an annotated preview. The backend validates the image content and checks the frozen model checkpoint before loading it.</p>
+      <div class="case-metrics">
+        <div class="case-metric"><strong>4</strong><span>Detection classes</span></div>
+        <div class="case-metric"><strong>38</strong><span>Automated tests passed in GitHub Actions</span></div>
+        <div class="case-metric"><strong>12</strong><span>Images in supplementary exploratory evaluation</span></div>
+        <div class="case-metric"><strong>50</strong><span>Mapped boxes in that evaluation</span></div>
+      </div>
+      <div class="case-callout"><strong>Project-title / implementation distinction:</strong> The broader title also references CUDA-accelerated training, TensorRT optimization and end-to-end MLOps deployment. The checkpoint was developed using a Kaggle T4 GPU environment, but this public code release is a local CPU inference prototype. TensorRT inference, a live camera/RTSP pipeline and production MLOps are not implemented or verified here.</div>
+    </section>
+
+    <section class="case-section section-shell" id="architecture">
+      <p class="eyebrow">02 / BACKEND ARCHITECTURE</p>
+      <h2>A clear, bounded <em>inference request flow.</em></h2>
+      <div class="case-summary-grid">
+        <div><p class="micro-label">01 · UPLOAD VALIDATION</p><p>Accept JPG, JPEG, PNG or WEBP; enforce file-size and decoded-pixel limits; decode image content; reject unsupported extensions, corrupt bytes and malformed files with controlled responses.</p></div>
+        <div><p class="micro-label">02 · MODEL INTEGRITY</p><p>Verify expected checkpoint byte size and SHA-256 digest before loading. Validate the four-class name mapping rather than silently accepting a different checkpoint.</p></div>
+        <div><p class="micro-label">03 · INFERENCE</p><p>Run Ultralytics YOLO11n inference on local CPU with explicit confidence, IoU and maximum-detection parameters. Serialize access to the model inference section.</p></div>
+        <div><p class="micro-label">04 · RESPONSE &amp; UI</p><p>Return class IDs and names, confidence values, pixel and normalized boxes, per-class counts and request latency. The browser renders the annotated preview and detections table.</p></div>
+      </div>
+      <p><code>GET /api/v1/health</code> reports service/model readiness. <code>POST /api/v1/predict</code> accepts the uploaded image as multipart field <code>image</code>. The service is configured for local use by default.</p>
+    </section>
+
+    <section class="case-section section-shell" id="interface">
+      <p class="eyebrow">03 / APPLICATION INTERFACE</p>
+      <h2>Designed for <em>human review.</em></h2>
+      <p>This genuine, people-free capture from the M70 interface shows the upload control, adjustable confidence filter and four-class legend. It documents the interface only; it is not an inference-output screenshot or an accuracy result.</p>
+      <div class="case-gallery">
+        <figure class="case-gallery-item">
+          <img src="https://raw.githubusercontent.com/rahulkesarkar/ppe-safety-detection/main/docs/screenshots/01-interface-controls.jpg" alt="M70 PPE application interface with image upload, confidence filter and four-class legend" loading="lazy">
+          <figcaption>M70 application interface — upload control, confidence display filter and four-class legend.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-section section-shell" id="verification">
+      <p class="eyebrow">04 / TESTING &amp; VERIFICATION</p>
+      <h2>Repeatable checks for <em>service behaviour.</em></h2>
+      <p>The repository includes automated Flask tests using a deterministic mock detector, plus a static source validator. GitHub Actions runs both on pushes and pull requests.</p>
+      <ul>
+        <li><strong>38 automated tests passed</strong> in the published GitHub Actions run.</li>
+        <li>Static validation passed for Python syntax, required API routes, UI hooks, JavaScript syntax, checkpoint checksum enforcement, image-decompression safeguards and controlled inference errors.</li>
+        <li>The separate target-Mac verification record documents real-checkpoint CPU smoke inference and browser inference on a genuine construction image. Those checks confirm local execution, not general model accuracy.</li>
+        <li>Unsupported file extensions and invalid image bytes are rejected by the API through defined error responses.</li>
+      </ul>
+      <div class="case-actions">
+        <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection/actions" target="_blank" rel="noopener noreferrer">Inspect GitHub Actions runs ↗</a>
+        <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/docs/evidence.md" target="_blank" rel="noopener noreferrer">Read runtime evidence record ↗</a>
+      </div>
+    </section>
+
+    <section class="case-section section-shell" id="evaluation">
+      <p class="eyebrow">05 / MODEL EVALUATION</p>
+      <h2>Exploratory results, <em>not field validation.</em></h2>
+      <p>The supplementary evaluation contains 12 images and 50 mapped boxes. The reported metrics are included for transparency:</p>
+      <div class="case-metrics">
+        <div class="case-metric"><strong>0.565</strong><span>Precision*</span></div>
+        <div class="case-metric"><strong>0.449</strong><span>Recall*</span></div>
+        <div class="case-metric"><strong>0.450</strong><span>mAP @ 0.50</span></div>
+        <div class="case-metric"><strong>0.307</strong><span>mAP @ 0.50:0.95</span></div>
+      </div>
+      <p><small>*Precision and recall are reported at the maximum-F1 point on the same small evaluation curves; they are not calibrated compliance operating thresholds.</small></p>
+      <div class="case-callout">The internal 998-image development split has unresolved source/worksite grouping for 995 images. Its 199-image validation portion is provisional development validation, not an independent test set. The 12-image supplementary evaluation is too small to establish generalization across worksites, lighting, occlusion or camera conditions.</div>
+    </section>
+
+    <section class="case-section section-shell" id="limitations">
+      <p class="eyebrow">06 / LIMITATIONS &amp; RESPONSIBLE USE</p>
+      <h2>What the prototype <em>does not claim.</em></h2>
+      <ul>
+        <li>The confidence setting is a prediction filter, not a calibrated PPE compliance threshold.</li>
+        <li>Zero detections for a negative class in one image do not establish that any worker or site is compliant.</li>
+        <li>No independent worksite field benchmark, safety certification or production-readiness assessment is established.</li>
+        <li>The application processes uploaded still images, not continuous live or RTSP video.</li>
+        <li>Production authentication, TLS, multi-user access, centralized monitoring and MLOps orchestration are not included.</li>
+        <li>Some upstream dataset source attribution and reuse permissions remain unresolved. Training images, labels and dataset archives are not redistributed in this repository.</li>
+      </ul>
+      <p>This is an engineering demonstration and human-review aid only. It must not be used as the sole basis for safety, access, disciplinary or employment decisions.</p>
+    </section>
+
+    <section class="case-section section-shell" id="repository">
+      <p class="eyebrow">07 / SOURCE &amp; DOCUMENTATION</p>
+      <h2>Inspect the <em>published implementation.</em></h2>
+      <p>The repository contains the Flask application, browser assets, local setup and launch scripts, checkpoint acquisition and checksum-verification scripts, automated tests, source validation, architecture notes, model card, provenance disclosure, evaluation summary, third-party notices and one UI screenshot. The frozen checkpoint binary and training data are intentionally not committed. Checkpoint acquisition remains separate and subject to the source and redistribution terms of that artifact.</p>
+      <div class="case-actions">
+        <a class="button button-primary" href="https://github.com/rahulkesarkar/ppe-safety-detection" target="_blank" rel="noopener noreferrer">Open complete source repository <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">Architecture ↗</a>
+        <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/docs/MODEL-CARD.md" target="_blank" rel="noopener noreferrer">Model card ↗</a>
+        <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/docs/DATASET-PROVENANCE.md" target="_blank" rel="noopener noreferrer">Dataset provenance ↗</a>
+        <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/THIRD-PARTY-NOTICES.md" target="_blank" rel="noopener noreferrer">Third-party notices ↗</a>
+      </div>
+      <p class="case-video-note">The repository declares GNU AGPL-3.0-only for source code. That does not clear third-party image, video, model-weight or dataset rights. Review the included notices and provenance record before reuse.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell">
+    <a class="brand footer-brand" href="../index.html"><span class="brand-mark">RK</span><span class="brand-name">Rahul Kesarkar<span class="brand-dot">.</span></span></a>
+    <p>© <span id="year">2026</span> Rahul Kesarkar</p>
+    <a class="back-top" href="#main">Back to top ↑</a>
+  </footer>
+</body>
+</html>
