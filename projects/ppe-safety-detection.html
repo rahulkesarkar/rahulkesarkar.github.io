@@ -11,6 +11,10 @@
   <meta property="og:url" content="https://rahulkesarkar.github.io/projects/ppe-safety-detection.html">
   <meta property="og:image" content="https://raw.githubusercontent.com/rahulkesarkar/ppe-safety-detection/main/docs/screenshots/01-interface-controls.jpg">
   <meta property="og:image:alt" content="M70 PPE detection interface controls and four-class legend">
+  <meta property="og:video" content="https://raw.githubusercontent.com/rahulkesarkar/ppe-safety-detection/main/docs/demo/ppe-safety-detection-demo.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1280">
+  <meta property="og:video:height" content="800">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://rahulkesarkar.github.io/projects/ppe-safety-detection.html">
   <title>Fine-Tuned PPE Detection &amp; Safety Monitoring | Rahul Kesarkar</title>
@@ -50,11 +54,28 @@
       <div class="case-actions">
         <a class="button button-primary" href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/README.md#one-command-launch-macos--linux" target="_blank" rel="noopener noreferrer">Run the project locally <span aria-hidden="true">↗</span></a>
         <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection" target="_blank" rel="noopener noreferrer">Explore the GitHub repository ↗</a>
+        <a class="text-link" href="#demo">Watch the project walkthrough ↓</a>
         <a class="text-link" href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/README.md" target="_blank" rel="noopener noreferrer">Read setup &amp; documentation ↗</a>
         <span class="case-status"><i></i> M70 · LOCAL CPU INFERENCE PROTOTYPE</span>
       </div>
-      <div class="case-callout"><strong>No hosted interactive demo is currently available.</strong> “Run the project locally” opens the setup instructions; it does not launch a remote session. The Flask app runs on the user's own computer at <code>http://127.0.0.1:5000</code> after setup. Running it requires Python 3.13, <code>uv</code>, Kaggle CLI credentials and access to the pinned checkpoint artifact.</div>
-    </section> 
+      <div class="case-callout"><strong>Recorded walkthrough; no hosted interactive demo.</strong> The video demonstrates the local still-image inference application; it does not launch a remote session. The Flask app runs on the user's own computer at <code>http://127.0.0.1:5000</code> after setup. Running it requires Python 3.13, <code>uv</code>, Kaggle CLI credentials and access to the pinned checkpoint artifact.</div>
+    </section>
+
+    <section class="case-section section-shell" id="demo">
+      <p class="eyebrow">PROJECT WALKTHROUGH / 04:29</p>
+      <h2>Watch the application <em>in action.</em></h2>
+      <p>This recording walks through the local Flask application, including image upload, four-class PPE inference, annotated results, input handling and local runtime checks. The source-photo preview is intentionally masked because its redistribution rights could not be established. This is still-image inference, not live CCTV or video-stream processing.</p>
+      <div class="case-video" id="demo-video">
+        <video class="case-video-player" controls preload="metadata" playsinline poster="https://raw.githubusercontent.com/rahulkesarkar/ppe-safety-detection/main/docs/evidence/screenshots/01-app-ready.png" aria-label="PPE safety detection application walkthrough">
+          <source src="https://raw.githubusercontent.com/rahulkesarkar/ppe-safety-detection/main/docs/demo/ppe-safety-detection-demo.mp4" type="video/mp4">
+          Your browser does not support embedded video. <a href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/docs/demo/ppe-safety-detection-demo.mp4" target="_blank" rel="noopener noreferrer">Open or download the MP4 demo</a>.
+        </video>
+        <div class="case-video-meta">
+          <span>LOCAL FLASK APPLICATION WALKTHROUGH · 4:29 · MP4 / H.264 + AAC · 1280 × 800</span>
+          <a href="https://github.com/rahulkesarkar/ppe-safety-detection/blob/main/docs/demo/ppe-safety-detection-demo.mp4" target="_blank" rel="noopener noreferrer">Open video in GitHub ↗</a>
+        </div>
+      </div>
+    </section>
 
     <section class="case-section section-shell" id="overview">
       <p class="eyebrow">01 / PROJECT OVERVIEW</p>
